@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="전북 고창 복분자 일러스트">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f9f3f7" />
+      <stop offset="55%" stop-color="#efe0eb" />
+      <stop offset="100%" stop-color="#dfcadb" />
+    </linearGradient>
+    <radialGradient id="berryDark" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#6a2c53" />
+      <stop offset="55%" stop-color="#3a122e" />
+      <stop offset="100%" stop-color="#1d0717" />
+    </radialGradient>
+    <radialGradient id="berryRed" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#d14c6e" />
+      <stop offset="60%" stop-color="#8b1e41" />
+      <stop offset="100%" stop-color="#4f0d24" />
+    </radialGradient>
+    <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#6fa567" />
+      <stop offset="100%" stop-color="#2c5e3b" />
+    </linearGradient>
+    <linearGradient id="bowl" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8c6849" />
+      <stop offset="100%" stop-color="#523722" />
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)" />
+  <ellipse cx="400" cy="488" rx="235" ry="30" fill="#704a63" opacity="0.2" />
+  <!-- Leaves -->
+  <path d="M230,300 C150,245 125,180 175,145 C235,155 275,215 280,290 Z" fill="url(#leaf)" />
+  <path d="M565,295 C645,235 670,175 620,142 C560,155 525,215 520,290 Z" fill="url(#leaf)" />
+  <path d="M390,235 C375,150 420,95 475,108 C485,165 450,215 415,245 Z" fill="url(#leaf)" />
+  <!-- Wooden bowl -->
+  <path d="M180,330 Q400,375 620,330 L565,455 Q400,500 235,455 Z" fill="url(#bowl)" />
+  <ellipse cx="400" cy="330" rx="220" ry="44" fill="#6b4b32" />
+  <!-- Bokbunja berry clusters -->
+  <g>
+    <!-- Center cluster -->
+    <g transform="translate(400 275)">
+      <circle cx="-26" cy="-26" r="24" fill="url(#berryDark)" />
+      <circle cx="0" cy="-34" r="26" fill="url(#berryDark)" />
+      <circle cx="28" cy="-24" r="24" fill="url(#berryDark)" />
+      <circle cx="-38" cy="2" r="24" fill="url(#berryDark)" />
+      <circle cx="-12" cy="-2" r="26" fill="url(#berryDark)" />
+      <circle cx="16" cy="-2" r="26" fill="url(#berryDark)" />
+      <circle cx="40" cy="4" r="23" fill="url(#berryDark)" />
+      <circle cx="-22" cy="26" r="23" fill="url(#berryDark)" />
+      <circle cx="4" cy="30" r="25" fill="url(#berryDark)" />
+      <circle cx="28" cy="26" r="22" fill="url(#berryDark)" />
+      <circle cx="-4" cy="-38" r="5" fill="#fff" opacity="0.35" />
+      <circle cx="-18" cy="-8" r="5" fill="#fff" opacity="0.3" />
+      <circle cx="12" cy="-8" r="5" fill="#fff" opacity="0.3" />
+    </g>
+    <!-- Left cluster -->
+    <g transform="translate(285 315) scale(0.88)">
+      <circle cx="-22" cy="-20" r="22" fill="url(#berryDark)" />
+      <circle cx="6" cy="-24" r="24" fill="url(#berryDark)" />
+      <circle cx="30" cy="-14" r="22" fill="url(#berryDark)" />
+      <circle cx="-30" cy="8" r="22" fill="url(#berryDark)" />
+      <circle cx="-4" cy="4" r="24" fill="url(#berryDark)" />
+      <circle cx="22" cy="10" r="22" fill="url(#berryDark)" />
+      <circle cx="-12" cy="28" r="20" fill="url(#berryDark)" />
+      <circle cx="12" cy="30" r="20" fill="url(#berryDark)" />
+      <circle cx="0" cy="-30" r="4.5" fill="#fff" opacity="0.3" />
+    </g>
+    <!-- Right ripe-red accent cluster -->
+    <g transform="translate(515 315) scale(0.88)">
+      <circle cx="-22" cy="-20" r="22" fill="url(#berryRed)" />
+      <circle cx="6" cy="-24" r="24" fill="url(#berryRed)" />
+      <circle cx="30" cy="-14" r="22" fill="url(#berryRed)" />
+      <circle cx="-30" cy="8" r="22" fill="url(#berryRed)" />
+      <circle cx="-4" cy="4" r="24" fill="url(#berryRed)" />
+      <circle cx="22" cy="10" r="22" fill="url(#berryRed)" />
+      <circle cx="-12" cy="28" r="20" fill="url(#berryRed)" />
+      <circle cx="12" cy="30" r="20" fill="url(#berryRed)" />
+      <circle cx="2" cy="-30" r="4.5" fill="#fff" opacity="0.35" />
+    </g>
+  </g>
+</svg>

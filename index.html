@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>팔도장터 — 전국 특산물 산지·판매처·계절별 찾기 &amp; 체험장 가이드</title>
+  <meta name="description" content="대한민국 전국 특산물 산지, 참고 가격, 지자체·농협·수협 판매처 및 연락처, 계절별 제철 특산물 찾기, 농어촌 체험장 정보를 한눈에 확인하세요." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@600;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- 상단 네비게이션 -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="팔도장터 홈">
+        <span class="brand-mark" aria-hidden="true">🌾</span>
+        <div class="brand-text">
+          <span class="brand-name">팔도장터</span>
+          <span class="brand-sub">전국 특산물 · 체험장 가이드</span>
+        </div>
+      </a>
+
+      <nav class="main-nav" aria-label="주요 메뉴">
+        <a href="#explorer">특산물 찾기</a>
+        <a href="#experiences">농어촌 체험장</a>
+        <a href="#portals">지자체·농협 판매처</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="openFavoritesBtn" class="btn-fav-header" type="button" aria-label="찜한 목록 열기">
+          <span class="heart-icon">♥</span>
+          <span>찜 목록</span>
+          <span id="favCountBadge" class="badge-count">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- 히어로 배너 -->
+    <section class="hero">
+      <div class="hero-bg" style="background-image: url('assets/images/hero-market.jpg');"></div>
+      <div class="hero-overlay"></div>
+      <div class="container hero-content">
+        <div class="hero-badge">❄️ 12월 지금 제철 — 제주 한라봉 · 영덕 대게 · 논산 딸기 · 통영 굴</div>
+        <h1>산지에서 식탁까지,<br />대한민국 팔도의 제철 특산물</h1>
+        <p class="hero-desc">
+          전국 특산물의 산지·참고 시세·지자체 및 농협·수협 공식 판매처 연락처부터<br class="desktop-br" />
+          계절별 제철 찾기와 온 가족이 즐기는 농어촌 체험장까지 한곳에서 안내합니다.
+        </p>
+
+        <div class="hero-search-wrap">
+          <label for="globalSearch" class="sr-only">특산물, 지역, 농협, 체험장 검색</label>
+          <span class="search-icon" aria-hidden="true">🔍</span>
+          <input
+            id="globalSearch"
+            type="search"
+            placeholder="특산물명, 산지(예: 제주, 횡성, 논산), 농협·수협, 체험장을 검색해보세요"
+            autocomplete="off"
+          />
+          <button id="clearSearchBtn" class="btn-clear-search" type="button" hidden aria-label="검색어 지우기">✕</button>
+        </div>
+
+        <div class="hero-quick-seasons" aria-label="계절별 바로가기">
+          <button class="quick-chip" data-quick-season="winter" type="button">❄️ 지금 제철 겨울</button>
+          <button class="quick-chip" data-quick-season="spring" type="button">🌸 봄 햇차·딸기</button>
+          <button class="quick-chip" data-quick-season="summer" type="button">☀️ 여름 복숭아·전복</button>
+          <button class="quick-chip" data-quick-season="autumn" type="button">🍂 가을 사과·햇쌀·인삼</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 핵심 요약 지표 바 -->
+    <section class="stats-strip" aria-label="서비스 현황">
+      <div class="container stats-grid">
+        <div class="stat-item">
+          <strong id="statSpecialtyCount">12+</strong>
+          <span>전국 대표 특산물</span>
+        </div>
+        <div class="stat-item">
+          <strong>10개</strong>
+          <span>지자체·농협 공식몰</span>
+        </div>
+        <div class="stat-item">
+          <strong id="statExpCount">8곳</strong>
+          <span>계절별 농어촌 체험장</span>
+        </div>
+        <div class="stat-item">
+          <strong>산지 직거래</strong>
+          <span>전화·공식몰 바로 연결</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 특산물 탐색 섹션 (지도 + 계절별 찾기 + 품목 필터) -->
+    <section id="explorer" class="section explorer-section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-eyebrow">REGIONAL &amp; SEASONAL FINDER</span>
+            <h2>전국 산지 · 계절별 특산물 찾기</h2>
+          </div>
+          <p class="section-sub">지도에서 권역을 누르거나 계절과 품목을 선택해 원하는 특산물과 판매처 연락처를 찾아보세요.</p>
+        </div>
+
+        <!-- 계절별 탭 -->
+        <div id="seasonTabs" class="season-tabs" role="tablist" aria-label="계절별 특산물 필터"></div>
+
+        <div class="explorer-layout">
+          <!-- 좌측: 대한민국 팔도 인터랙티브 지도 -->
+          <aside class="map-panel" aria-label="대한민국 권역별 지도">
+            <div class="map-panel-head">
+              <h3>권역별 산지 지도</h3>
+              <button id="resetFiltersBtn" class="btn-text-reset" type="button">필터 초기화</button>
+            </div>
+            <p class="map-hint">지역을 클릭하면 해당 산지 특산물만 모아볼 수 있습니다.</p>
+
+            <div class="korea-map-wrap">
+              <svg id="koreaMapSvg" viewBox="0 0 320 420" role="img" aria-label="대한민국 팔도 특산물 지도">
+                <!-- 경기·인천 -->
+                <g class="map-region" data-region="gyeonggi" tabindex="0" role="button" aria-label="경기·인천">
+                  <path d="M98,62 L145,56 L160,92 L152,132 L112,136 L88,112 Z" />
+                  <text x="124" y="102">경기</text>
+                </g>
+                <!-- 강원 -->
+                <g class="map-region" data-region="gangwon" tabindex="0" role="button" aria-label="강원">
+                  <path d="M148,42 L212,48 L244,126 L216,144 L164,132 L156,92 Z" />
+                  <text x="192" y="100">강원</text>
+                </g>
+                <!-- 충북 -->
+                <g class="map-region" data-region="chungbuk" tabindex="0" role="button" aria-label="충북">
+                  <path d="M146,136 L192,142 L188,196 L154,210 L138,176 Z" />
+                  <text x="164" y="174">충북</text>
+                </g>
+                <!-- 충남·세종 -->
+                <g class="map-region" data-region="chungnam" tabindex="0" role="button" aria-label="충남·세종">
+                  <path d="M76,140 L142,138 L136,178 L148,208 L98,214 L68,180 Z" />
+                  <text x="106" y="180">충남</text>
+                </g>
+                <!-- 경북·대구 -->
+                <g class="map-region" data-region="gyeongbuk" tabindex="0" role="button" aria-label="경북·대구">
+                  <path d="M196,144 L248,132 L262,226 L216,244 L188,214 L192,180 Z" />
+                  <text x="224" y="194">경북</text>
+                </g>
+                <!-- 전북 -->
+                <g class="map-region" data-region="jeonbuk" tabindex="0" role="button" aria-label="전북">
+                  <path d="M84,218 L156,214 L176,248 L146,272 L84,264 Z" />
+                  <text x="126" y="246">전북</text>
+                </g>
+                <!-- 경남·부산·울산 -->
+                <g class="map-region" data-region="gyeongnam" tabindex="0" role="button" aria-label="경남·부산·울산">
+                  <path d="M178,242 L258,232 L250,298 L194,316 L166,282 Z" />
+                  <text x="212" y="278">경남</text>
+                </g>
+                <!-- 전남·광주 -->
+                <g class="map-region" data-region="jeonnam" tabindex="0" role="button" aria-label="전남·광주">
+                  <path d="M74,268 L156,274 L166,318 L120,344 L66,326 Z" />
+                  <text x="116" y="308">전남</text>
+                </g>
+                <!-- 제주 -->
+                <g class="map-region" data-region="jeju" tabindex="0" role="button" aria-label="제주">
+                  <path d="M82,374 C98,364 134,364 150,374 C156,386 142,400 116,400 C90,400 74,386 82,374 Z" />
+                  <text x="116" y="388">제주</text>
+                </g>
+              </svg>
+            </div>
+
+            <div id="regionPills" class="region-pills" aria-label="권역 선택 버튼"></div>
+          </aside>
+
+          <!-- 우측: 품목 필터 + 정렬 + 특산물 카드 목록 -->
+          <div class="catalog-area">
+            <div class="catalog-toolbar">
+              <div id="categoryPills" class="category-pills" role="group" aria-label="품목 필터"></div>
+              <div class="toolbar-right">
+                <span id="resultCount" class="result-count">총 0건</span>
+                <label for="sortSelect" class="sr-only">정렬 기준</label>
+                <select id="sortSelect" class="sort-select">
+                  <option value="peak">제철 추천순</option>
+                  <option value="priceAsc">가격 낮은순</option>
+                  <option value="priceDesc">가격 높은순</option>
+                  <option value="name">이름 가나다순</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="specialtyGrid" class="card-grid" aria-live="polite"></div>
+
+            <div id="emptyState" class="empty-state" hidden>
+              <div class="empty-icon">🧺</div>
+              <h3>조건에 맞는 특산물이 없습니다</h3>
+              <p>다른 권역이나 계절을 선택하거나 검색어를 초기화해 보세요.</p>
+              <button id="emptyResetBtn" class="btn-primary" type="button">전체 특산물 보기</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 농어촌 체험장 소개 섹션 -->
+    <section id="experiences" class="section experience-section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-eyebrow">FARM &amp; FISHING VILLAGE TOURS</span>
+            <h2>전국 농·어촌 특산물 체험장 소개</h2>
+          </div>
+          <p class="section-sub">직접 수확하고 만들어보는 산지 체험장 위치, 운영 계절, 체험비와 예약 연락처를 확인하세요.</p>
+        </div>
+
+        <div class="exp-filter-bar">
+          <div id="expSeasonTabs" class="exp-pills" role="group" aria-label="체험장 계절 필터"></div>
+        </div>
+
+        <div id="experienceGrid" class="exp-grid"></div>
+      </div>
+    </section>
+
+    <!-- 전국 지자체·농협 공식 판매처 디렉토리 -->
+    <section id="portals" class="section portals-section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-eyebrow">OFFICIAL LOCAL MARKETS</span>
+            <h2>전국 지자체 · 농협 공식 직거래 판매처</h2>
+          </div>
+          <p class="section-sub">각 광역 지자체와 농협이 운영하는 공식 온라인 장터 및 대표 상담 전화번호입니다.</p>
+        </div>
+
+        <div id="portalsGrid" class="portals-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="footer-brand">🌾 팔도장터</div>
+        <p class="footer-note">
+          본 페이지의 가격은 산지 참고 시세이며, 계절·등급·수급 상황에 따라 변동될 수 있습니다.<br />
+          정확한 시세 및 구매·체험 예약은 각 지자체 공식 쇼핑몰, 지역 농협·수협·축협 연락처로 문의하시기 바랍니다.
+        </p>
+      </div>
+      <div class="footer-meta">
+        <span>대한민국 팔도 특산물 · 체험장 안내</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 특산물 상세 모달 -->
+  <div id="detailModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog">
+      <button id="closeModalBtn" class="modal-close" type="button" aria-label="상세창 닫기">✕</button>
+      <div id="modalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- 찜 목록 슬라이드 드로어 -->
+  <div id="favDrawerBackdrop" class="drawer-backdrop" hidden>
+    <aside class="drawer-panel" role="dialog" aria-modal="true" aria-label="찜한 특산물 및 체험장 목록">
+      <div class="drawer-head">
+        <h3>♥ 내가 찜한 특산물 · 체험장</h3>
+        <button id="closeDrawerBtn" class="modal-close-inline" type="button" aria-label="찜 목록 닫기">✕</button>
+      </div>
+      <div id="favListContainer" class="drawer-body"></div>
+    </aside>
+  </div>
+
+  <!-- 토스트 알림 -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

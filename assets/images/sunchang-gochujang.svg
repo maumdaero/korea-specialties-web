@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="전북 순창 전통 고추장 항아리 일러스트">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fdf4eb" />
+      <stop offset="55%" stop-color="#f7e3d1" />
+      <stop offset="100%" stop-color="#ecd0ba" />
+    </linearGradient>
+    <linearGradient id="jarBody" x1="0" y1="0" x2="1" y2="0.4">
+      <stop offset="0%" stop-color="#6e3f27" />
+      <stop offset="35%" stop-color="#4e2918" />
+      <stop offset="75%" stop-color="#351a0f" />
+      <stop offset="100%" stop-color="#221008" />
+    </linearGradient>
+    <radialGradient id="paste" cx="40%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#e33827" />
+      <stop offset="55%" stop-color="#b51c16" />
+      <stop offset="100%" stop-color="#7c0e0c" />
+    </radialGradient>
+    <linearGradient id="chili" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ef4433" />
+      <stop offset="100%" stop-color="#a81512" />
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)" />
+  <ellipse cx="400" cy="495" rx="255" ry="34" fill="#8f5b3c" opacity="0.22" />
+  <!-- Background small onggi jar -->
+  <g transform="translate(565 340) scale(0.65)">
+    <path d="M-85,-115 C-135,-45 -130,85 -80,155 L80,155 C130,85 135,-45 85,-115 Z" fill="url(#jarBody)" />
+    <ellipse cx="0" cy="-115" rx="92" ry="22" fill="#3a1c10" />
+    <ellipse cx="0" cy="-124" rx="98" ry="20" fill="#5b321e" />
+    <ellipse cx="0" cy="-130" rx="24" ry="8" fill="#3a1c10" />
+  </g>
+  <!-- Main Onggi Jar filled with Gochujang -->
+  <g transform="translate(335 335)">
+    <path d="M-110,-125 C-175,-45 -170,95 -105,175 L105,175 C170,95 175,-45 110,-125 Z" fill="url(#jarBody)" />
+    <!-- Gloss highlight -->
+    <path d="M-92,-90 C-130,-25 -128,70 -86,145" fill="none" stroke="#9e6746" stroke-width="14" stroke-linecap="round" opacity="0.28" />
+    <!-- Jar rim -->
+    <ellipse cx="0" cy="-125" rx="118" ry="30" fill="#5e3420" />
+    <ellipse cx="0" cy="-125" rx="98" ry="22" fill="url(#paste)" />
+    <!-- Gloss on gochujang paste -->
+    <ellipse cx="-26" cy="-129" rx="34" ry="6" fill="#ff9e8e" opacity="0.35" />
+    <!-- Wooden spoon resting -->
+    <path d="M22,-130 L130,-215 L146,-198 L38,-116 Z" fill="#c7955e" />
+  </g>
+  <!-- Red chili peppers in foreground -->
+  <g transform="translate(530 455) rotate(-18)">
+    <path d="M-80,0 C-30,-28 55,-20 95,12 C50,32 -35,28 -80,0 Z" fill="url(#chili)" />
+    <path d="M-80,0 C-95,-4 -105,-14 -110,-22" fill="none" stroke="#3c7341" stroke-width="7" stroke-linecap="round" />
+  </g>
+  <g transform="translate(490 485) rotate(10)">
+    <path d="M-70,0 C-25,-24 45,-16 82,10 C42,26 -30,24 -70,0 Z" fill="url(#chili)" />
+    <path d="M-70,0 C-84,-3 -93,-12 -98,-18" fill="none" stroke="#3c7341" stroke-width="6" stroke-linecap="round" />
+  </g>
+</svg>

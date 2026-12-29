@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="충주 하늘작 복숭아 일러스트">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fff5eb" />
+      <stop offset="55%" stop-color="#fde4d2" />
+      <stop offset="100%" stop-color="#f7cfb8" />
+    </linearGradient>
+    <radialGradient id="peachMain" cx="38%" cy="32%" r="65%">
+      <stop offset="0%" stop-color="#fff0dc" />
+      <stop offset="42%" stop-color="#ffb899" />
+      <stop offset="78%" stop-color="#e86f68" />
+      <stop offset="100%" stop-color="#c94b4b" />
+    </radialGradient>
+    <radialGradient id="peachBack" cx="35%" cy="30%" r="65%">
+      <stop offset="0%" stop-color="#ffebd2" />
+      <stop offset="50%" stop-color="#f89c82" />
+      <stop offset="100%" stop-color="#cc5252" />
+    </radialGradient>
+    <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#6fa86f" />
+      <stop offset="100%" stop-color="#2c6343" />
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)" />
+  <ellipse cx="400" cy="495" rx="235" ry="34" fill="#c78c6e" opacity="0.22" />
+  <!-- Back peach -->
+  <g transform="translate(475 290)">
+    <path d="M-20,-115 C-110,-115 -140,-20 -115,65 C-90,130 -15,155 15,165 C55,150 120,115 130,45 C140,-35 90,-115 0,-115 Z" fill="url(#peachBack)" />
+    <path d="M5,-105 C-10,-45 -5,65 15,155" fill="none" stroke="#b84242" stroke-width="4" opacity="0.25" stroke-linecap="round" />
+  </g>
+  <!-- Leaves -->
+  <path d="M355,170 C285,115 205,120 165,175 C225,210 305,210 355,170 Z" fill="url(#leaf)" />
+  <path d="M375,165 C430,95 510,85 570,125 C525,175 445,195 375,165 Z" fill="url(#leaf)" />
+  <!-- Front peach -->
+  <g transform="translate(340 325)">
+    <path d="M-25,-140 C-135,-140 -175,-20 -140,85 C-110,165 -20,192 12,205 C62,186 145,142 158,52 C170,-48 110,-140 0,-140 Z" fill="url(#peachMain)" />
+    <path d="M4,-128 C-18,-55 -12,78 12,192" fill="none" stroke="#a63636" stroke-width="5" opacity="0.25" stroke-linecap="round" />
+    <ellipse cx="-55" cy="-58" rx="34" ry="20" transform="rotate(-24 -55 -58)" fill="#ffffff" opacity="0.32" />
+  </g>
+</svg>
